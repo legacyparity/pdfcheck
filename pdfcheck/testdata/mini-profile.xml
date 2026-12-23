@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A small profile in veraPDF's format, written for these tests. -->
+<profile xmlns="http://www.verapdf.org/ValidationProfile" flavour="TEST">
+  <details><name>Test profile</name></details>
+  <rules>
+    <rule object="CosDocument"><id specification="TEST" clause="1" testNumber="1"/><description>Marked</description><test>Marked == true</test></rule>
+    <rule object="SETextItem"><id specification="TEST" clause="2" testNumber="1"/><description>Language</description><test>gContainsCatalogLang == true || Lang != null</test></rule>
+    <rule object="PDFont"><id specification="TEST" clause="3" testNumber="1"/><description>Embedded</description><test>Subtype == "Type3" || containsFontFile == true</test></rule>
+    <rule object="Glyph"><id specification="TEST" clause="4" testNumber="1"/><description>Unicode</description><test>toUnicode != null</test></rule>
+    <rule object="SETable"><id specification="TEST" clause="5" testNumber="1"/><description>Rows</description><test>kidsStandardTypes.split('&amp;').filter(elem => elem != 'TR').length == 0 || kidsStandardTypes == ''</test></rule>
+    <rule object="CosStream"><id specification="TEST" clause="6" testNumber="1"/><description>Not modeled</description><test>true</test></rule>
+    <rule object="Glyph"><id specification="TEST" clause="7" testNumber="1"/><description>Missing property</description><test>someUnknownProperty == 1</test></rule>
+  </rules>
+  <variables>
+    <variable name="gContainsCatalogLang" object="PDDocument"><defaultValue>false</defaultValue><value>containsLang</value></variable>
+  </variables>
+</profile>

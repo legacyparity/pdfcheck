@@ -1,0 +1,26 @@
+name: Tests
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+          cache: false
+      - run: test -z "$(gofmt -l .)" && go vet ./... && go test ./...
+      - run: GOOS=js GOARCH=wasm go build -o /dev/null ./cmd/pdfcheckwasm
+      - name: Compare with veraPDF on veraPDF's own PDF/UA-1 test files
+        run: |
+          git init -q corpus && cd corpus
+          git fetch -q --depth 1 --filter=blob:none https://github.com/veraPDF/veraPDF-corpus bb75f4f0073d9350dfd058c0162a367e6fadf25e
+          git sparse-checkout set PDF_UA-1 && git checkout -q FETCH_HEAD && cd ..
+          PDFCHECK_CORPUS="$PWD/corpus" go test ./pdfcheck -run TestVeraPDFCorpus -v
